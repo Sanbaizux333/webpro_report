@@ -22,83 +22,33 @@ ArcTheLad周回記録システム|1プレイごとの情報や，エンディン
 #### ページ遷移図
 ```mermaid
 ---
-    title: トップページから各システム間の遷移図
     config:
         theme: 
         look: handDrawn
 ---
 stateDiagram-v2
-	direction LR
-    トップページ:/public/index.html
-    素材ファイル管理
-    頒布物管理
-    周回記録
+	direction 
 
-	トップページ --> 素材ファイル管理:/materials
-    トップページ --> 頒布物管理:/store
-    トップページ --> 周回記録:/logbook
+    ランディングページ:/public/index.html
+    一覧:一覧(1)
+    詳細:詳細(2)
+    追加:追加(3)
 
-    素材ファイル管理 --> トップページ
-    頒布物管理 --> トップページ
-    周回記録 --> トップページ
-```
+    ランディングページ --> 一覧:/data
 
-```mermaid
----
-    title: 素材ファイル管理システムの遷移図
-    config:
-        theme: 
-        look: handDrawn
----
-stateDiagram-v2
-	direction LR
-
-    トップページ --> 一覧:/materials
-
-    一覧 --> トップページ
-    一覧 --> 詳細:/materials/:number
-    一覧 --> まとめて削除:get /materials/select_delete
-    一覧 --> 追加:/materials/add
+    一覧 --> ランディングページ
+    一覧 --> 詳細:/data/:number
+    一覧 --> まとめて削除:get /data/select_delete
+    一覧 --> 追加:/data/add
 
     詳細 --> 一覧
     詳細 --> 削除処理:get /delete
-    詳細 --> 編集:/materials/edit/:number
+    詳細 --> 編集:/data/edit/:number
 
-    追加 --> 登録処理:post /materials/registration
+    追加 --> 登録処理:post /data/registration
     登録処理 --> 詳細
 
-    編集 --> 更新処理:post /materials/update/:number
-    更新処理 --> 詳細
-
-    まとめて削除 --> 削除処理:get /delete
-    削除処理 --> 一覧
-```
-
-```mermaid
----
-    title: 素材ファイル管理システムの遷移図
-    config:
-        theme: 
-        look: handDrawn
----
-stateDiagram-v2
-	direction LR
-
-    トップページ --> 一覧:/materials
-
-    一覧 --> トップページ
-    一覧 --> 詳細:/materials/:number
-    一覧 --> まとめて削除:get /materials/select_delete
-    一覧 --> 追加:/materials/add
-
-    詳細 --> 一覧
-    詳細 --> 削除処理:get /delete
-    詳細 --> 編集:/materials/edit/:number
-
-    追加 --> 登録処理:post /materials/registration
-    登録処理 --> 詳細
-
-    編集 --> 更新処理:post /materials/update/:number
+    編集 --> 更新処理:post /data/update/:number
     更新処理 --> 詳細
 
     まとめて削除 --> 削除処理:get /delete
