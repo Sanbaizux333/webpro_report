@@ -2,39 +2,62 @@
 ## 素材ファイル管理DB
 ### ページ遷移図
 ```mermaid
+---
+    config:
+        theme: 
+        look: handDrawn
+---
 stateDiagram-v2
-[*] --> /materials
-[*] --> /public/material_add.html
+	direction LR
+    一覧:一覧(1)
+    詳細:詳細(2)
+    追加:追加(3)
 
-/materials --> /materials.ejs:一覧表示
-/materials.ejs --> /pickup:特定のファイルのみ表示する
-/pickup --> /move.ejs:動画ファイル
-/pickup --> /pict.ejs:画像ファイル
-/pickup --> /sound.ejs:音声ファイル
-/pickup --> /model.ejs:３Dオブジェクト
-/pickup --> /other.ejs:その他
+    トップページ --> 一覧:/materials
 
-/materials.ejs --> /material_detail.ejs:詳細表示
-/move.ejs --> /material_detail.ejs
-/pict.ejs --> /material_detail.ejs
-/sound.ejs --> /material_detail.ejs
-/model.ejs --> /material_detail.ejs
-/other.ejs --> /material_detail.ejs
+    一覧 --> トップページ
+    一覧 --> 詳細:/materials/:number
+    一覧 --> まとめて削除:get /materials/select_delete
+    一覧 --> 追加:/materials/add
 
-/public/material_add.html --> /material_add:データを入力(1)
-/material_add --> /material_detail.ejs:データを登録し，詳細表示
+    詳細 --> 一覧
+    詳細 --> 削除処理:get /delete
+    詳細 --> 編集:/materials/edit/:number
+
+    追加 --> 登録処理:post /materials/registration
+    登録処理 --> 詳細
+
+    編集 --> 更新処理:post /materials/update/:number
+    更新処理 --> 詳細
+
+    まとめて削除 --> 削除処理:get /delete
+    削除処理 --> 一覧
 ```
+
 ### (1)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
 id | number | データの登録番号 | -
 type | radio | ファイルの種類 | 動画/画像/音声/3D/その他
 name | text | ファイルの名称 | -
+### (2)のパラメータ
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+type | radio | ファイルの種類 | 動画/画像/音声/3D/その他
+name | text | ファイルの名称 | -
 extension | text | ファイルの拡張子 | -
-source | radio | ファイルのDL元 | 自作/コモンズ/booth/公式GoogleDrive/bowlroll/uploader/その他
+source | radio | ファイルのDL元 | 自作/コモンズ/booth/piapro/bowlroll/公式サイト・クラウド/その他
 place | radio | 保存場所 | デスクトップ/macbook/USB/GoogleDrive
 memo | text | 補記 | -
-
+### (3)のパラメータ
+パラメータ名 | 属性 | 内容 | 値
+-|-|-|-
+type | radio | ファイルの種類 | 動画/画像/音声/3D/その他
+name | text | ファイルの名称 | -
+extension | text | ファイルの拡張子 | -
+source | radio | ファイルのDL元 | 自作/コモンズ/booth/piapro/bowlroll/公式サイト・クラウド/その他
+place | radio | 保存場所 | デスクトップ/macbook/USB/GoogleDrive
+memo | text | 補記 | -
 
 ## 同人活動在庫管理DB
 ### ページ遷移図
