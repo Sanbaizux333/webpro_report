@@ -16,11 +16,19 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] HTTPメソッドとリソース名の決定
   - [x] ページ遷移図の作成 :writing_hand:
   - [x] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
+  - [x] ドキュメントの構成の検討 :thinking:
   - [ ] 概要 :writing_hand:
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
+    - [ ] データ項目 :page_facing_up:
+    - [ ] データの管理方法 :ledger:
+  - [ ] ページ構造
+    - [ ] ページ一覧 :page_facing_up:
+    - [ ] ページ遷移図 :left_right_arrow:
+    - [ ] 遷移の詳細 :ledger:
   - [ ] リソース名ごとの機能の詳細 :writing_hand:
+  - [ ] エラー処理 :no_entry_sign:
+  - [ ] 補足 :ledger:
 - [ ] 管理者向けドキュメントの構成
   - [ ] インストールから起動までの手順確認 :computer:
   - [ ] インストール方法 :writing_hand:
