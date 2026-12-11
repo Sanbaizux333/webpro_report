@@ -45,7 +45,6 @@ name | text | ファイルの名称 | -
 ### (2)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
-id | number | データの登録番号 | -
 type | radio | ファイルの種類 | 動画/画像/音声/3D/その他
 name | text | ファイルの名称 | -
 extension | text | ファイルの拡張子 | -
@@ -73,7 +72,6 @@ inventory | number | 在庫部数 | -
 ### (2)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
-id | number | データの登録番号 | -
 type | radio | 頒布物の種別 | 冊子/アクリル/紙/会場用品/その他
 name | text | 頒布物の名称 | -
 inventory | number | 在庫部数 | -
@@ -104,7 +102,6 @@ overview | text | 記録の概要 | -
 ### (2)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
-id | number | データの登録番号 | -
 date | date | 記録日 | -
 title | radio | ナンバリング | １/２
 type | radio | 記録の種別 | 道中/クリア
@@ -135,7 +132,6 @@ memo | text | 補記 | -
 ### (3)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
-id | number | データの登録番号 | -
 date | date | 記録日 | -
 title | radio | ナンバリング | １/２
 type | radio | 記録の種別 | 道中/クリア
