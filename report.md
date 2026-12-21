@@ -95,14 +95,14 @@ printingCo. | radio | 印刷所 | おたくらぶ/ホープツーワン/オレ�
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
 id | number | データの登録番号 | -
-date | date | 記録日 | -
+name | text | 記録の名称 | -
 title | radio | ナンバリング | １/２
 type | radio | 記録の種別 | 道中/クリア
 overview | text | 記録の概要 | -
 ### (2)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
-date | date | 記録日 | -
+name | text | 記録の名称 | -
 title | radio | ナンバリング | １/２
 type | radio | 記録の種別 | 道中/クリア
 overview | text | 記録の概要 | -
@@ -132,7 +132,7 @@ memo | text | 補記 | -
 ### (3)のパラメータ
 パラメータ名 | 属性 | 内容 | 値
 -|-|-|-
-date | date | 記録日 | -
+name | text | 記録の名称 | -
 title | radio | ナンバリング | １/２
 type | radio | 記録の種別 | 道中/クリア
 overview | text | 記録の概要 | -
