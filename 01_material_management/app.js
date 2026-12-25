@@ -63,7 +63,11 @@ app.post("/data/delete", (req, res) => {
 
 //詳細表示
 app.get("/data/:number", (req, res) => {
-    let pickup = [];
+    const number = Number(req.params.number);
+    let index = data.findIndex(item => item.id === number);
+    //インデックスを取得
+    let pickup = data[index];
+    console.log(pickup);
     res.render('detail_data', {data:pickup});
 });
 //-----

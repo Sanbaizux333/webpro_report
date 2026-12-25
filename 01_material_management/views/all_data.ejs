@@ -10,9 +10,22 @@
         <h1>素材一覧</h1>
         <table>
             <thead>
-                <tr><th>名称</th></tr>
+                <tr><th>種別</th><th>ファイル名</th><th>拡張子</th></tr>
             </thead>
-            <tbody></tbody>
+            <tbody>
+                <% for(let row of data){ %>
+                <tr>
+                    <td><%= row.type %></td>
+                    <td><a href="/data/<%= row.id %>"><%= row.name %></a></td>
+                    <td><%= row.extension %></td>
+                </tr>
+                <% } %>
+            </tbody>
         </table>
+        <a href="/data/select_delete"><p>まとめて削除する</p></a>
+
+        <div class="return">
+            <a href="/"><img src="/images/botton.png" alt="入口に戻る"></a>
+        </div>
     </body>
 </html>
