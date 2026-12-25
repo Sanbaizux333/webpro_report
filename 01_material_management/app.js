@@ -1,0 +1,86 @@
+"use strict";
+const express = require('express');
+const app = express();
+//expressを読み込み・初期化．appという名称で使用する．
+const path = require("path");
+const fs = require("fs");
+//pathモジュールとfsモジュールを使用
+
+app.set('view engine', 'ejs');
+//テンプレートエンジンの設定
+app.use("/public", express.static(__dirname + "/public"));
+app.use("/images", express.static(__dirname + "/images"));
+//静的ファイルのディレクトリを指定
+app.use(express.urlencoded({extended:true}));
+//リクエストボディを使えるようにする
+
+const dataPath = path.join(__dirname, "data", "data.json");
+let data = [];
+//-----
+
+//関数-----
+//書き出しを行う関数writeJSON
+function writeJSON(array){
+    let myJSON = JSON.stringify(array, null, 2);
+    //配列dataをJSONに変換
+    fs.writeFileSync("data/data.json", myJSON);
+    //data.jsonに書き込み
+    console.log("The JSON file has been saved.");
+};
+//-----
+
+//Material Manager-----
+//ランディングページ
+app.get("/", (req, res) => {
+    res.sendFile(__dirname + "/public/index.html");
+});
+
+//一覧表示
+app.get("/data", (req, res) => {
+    res.render('all_data', {data:data});
+});
+
+//追加フォームへ
+app.get("/data/add", (req, res) => {
+    res.sendFile(__dirname + "/public/adding.html");
+});
+//登録処理
+app.post("/data/registration", (req, res) => {
+    //いろいろ
+    let flesh = [];
+    res.render('detail_data', {data:flesh});
+});
+
+//まとめて削除フォームへ
+app.get("/data/select_delete", (req, res) => {
+    res.render('selecting', {data:data});
+});
+//削除処理
+app.post("/data/delete", (req, res) => {
+    //いろいろ
+    res.redirect("index.html");
+});
+
+//詳細表示
+app.get("/data/:number", (req, res) => {
+    let pickup = [];
+    res.render('detail_data', {data:pickup});
+});
+//-----
+
+//Port-----
+app.listen(8080, () => {
+    if(!fs.existsSync(dataPath)){ //jsonがなければ
+        let nodata = [];
+        writeJSON(nodata);
+        //空のjsonを新規作成
+    };
+
+    let read = fs.readFileSync(dataPath);
+    data = JSON.parse(read);
+    console.log(data);
+    //jsonを読み込んで配列に変換．システムでは配列dataとして扱う
+
+    console.log("Example app listening on port 8080!");
+});
+//-----
