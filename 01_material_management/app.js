@@ -10,6 +10,7 @@ app.set('view engine', 'ejs');
 //テンプレートエンジンの設定
 app.use("/public", express.static(__dirname + "/public"));
 app.use("/images", express.static(__dirname + "/images"));
+app.use("/css", express.static(__dirname + "/css"));
 //静的ファイルのディレクトリを指定
 app.use(express.urlencoded({extended:true}));
 //リクエストボディを使えるようにする
@@ -82,15 +83,34 @@ app.get("/data/edit/:number", (req, res) => {
     const number = Number(req.params.number);
     let index = data.findIndex(item => item.id === number);
     //インデックスを取得
+
+    if(index === -1){
+        return res.status(404).send("データが見つかりません．");
+    };
+
     let pickup = data[index];
     console.log(pickup);
     res.render('editing', {data:pickup});
 });
 //編集処理
 app.post("/data/update/:number", (req, res) => {
-    //いろいろ
-    let flesh = [];
-    res.render('detail_data', {data:flesh});
+    const id = Number(req.params.number);
+    let index = data.findIndex(item => item.id === id);
+    console.log("now id is %d", id);
+    console.log("now index is %d", index);
+    //インデックスを取得
+
+    data[index].name = req.body.name;
+    data[index].type = req.body.type;
+    data[index].extension = req.body.extension;
+    data[index].source = req.body.source;
+    data[index].place = req.body.place;
+    data[index].memo = req.body.memo;
+    //データを上書き
+
+    let pickup = data[index];
+    console.log(pickup);
+    res.render('detail_data', {data:pickup});
 });
 
 //まとめて削除フォームへ
