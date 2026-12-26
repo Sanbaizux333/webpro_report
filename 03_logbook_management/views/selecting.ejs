@@ -12,15 +12,16 @@
         <form action="/data/delete" method="POST"><table>
             <button type="submit" class="delete">削除</button>
             <thead>
-                <tr><th>check</th><th>種別</th><th>名称</th><th>在庫数</th></tr>
+                <tr><th>check</th><th>ナンバリング</th><th>種別</th><th>記録名称</th><th>概要</th></tr>
             </thead>
             <tbody>
                 <% for(let row of data){ %>
                 <tr>
                     <td><input type="checkbox" name="deleteID" value="<%= row.id %>"></td>
+                    <td><%= row.title %></td>
                     <td><%= row.type %></td>
                     <td><%= row.name %></td>
-                    <td><%= row.inventory %></td>
+                    <td><%= row.overview %></td>
                 </tr>
                 <% } %>
             </tbody>

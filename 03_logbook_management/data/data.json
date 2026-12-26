@@ -1,11 +1,32 @@
 [
   {
     "id": 1,
-    "name": "その赤色の一雫",
-    "type": "冊子",
-    "inventory": "0",
-    "price": "500",
-    "date": "2027-04-10",
-    "printingCo": "おたくらぶ"
+    "title": "1",
+    "name": "2026/12/26",
+    "type": "道中",
+    "overview": "新規スタート．成長度厳選あり．下山まで",
+    "arc": "5",
+    "kukuru": "1",
+    "poco": "1",
+    "tosh": "1",
+    "gogen": "1",
+    "iga": "1",
+    "chongala": "1",
+    "choco": "1",
+    "elc": "1",
+    "lieza": "1",
+    "shu": "1",
+    "shante": "1",
+    "gruga": "1",
+    "sania": "1",
+    "kelack": "1",
+    "mofly": "1",
+    "fujin": "1",
+    "raijin": "1",
+    "hemoji": "1",
+    "odon": "1",
+    "paundit": "1",
+    "diekbeck": "1",
+    "memo": "memo"
   }
 ]

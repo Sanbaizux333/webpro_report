@@ -15,22 +15,50 @@
         <table>
             <thead>
                 <tr>
+                    <th>ナンバリング</th>
                     <th>種別</th>
-                    <th>名称</th>
-                    <th>在庫数(個)</th>
-                    <th>頒布価格(円)</th>
-                    <th>製作日</th>
-                    <th>印刷所</th>
+                    <th>記録名称</th>
+                    <th>概要</th>
+                    <th>キャラクターのレベル</th>
+                    <th>補記</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
+                    <td><%= data.title %></td>
                     <td><%= data.type %></td>
                     <td><%= data.name %></td>
-                    <td><%= data.inventory %></td>
-                    <td><%= data.price %></td>
-                    <td><%= data.date %></td>
-                    <td><%= data.printingCo %></td>
+                    <td><%= data.overview %></td>
+                    <td class="levelCell"><details class="lecelPopup">
+                        <summary>レベル一覧を表示</summary>
+                        <div class="levelContent">
+                            <div class="levelGrid">
+                                <label>アーク：Lv.<%= data.arc %></label>
+                                <label>ククル：Lv.<%= data.kukuru %></label>
+                                <label>ポコ：Lv.<%= data.poco %></label>
+                                <label>トッシュ：Lv.<%= data.tosh %></label>
+                                <label>ゴーゲン：Lv.<%= data.gogen %></label>
+                                <label>イーガ：Lv.<%= data.iga %></label>
+                                <label>チョンガラ：Lv.<%= data.chongala %></label>
+                                <label>ちょこ：Lv.<%= data.choco %></label>
+                                <label>エルク：Lv.<%= data.elc %></label>
+                                <label>リーザ：Lv.<%= data.lieza %></label>
+                                <label>シュウ：Lv.<%= data.shu %></label>
+                                <label>シャンテ：Lv.<%= data.shante %></label>
+                                <label>グルガ：Lv.<%= data.gruga %></label>
+                                <label>サニア：Lv.<%= data.sania %></label>
+                                <label>ケラック：Lv.<%= data.kelack %></label>
+                                <label>モフリー：Lv.<%= data.mofly %></label>
+                                <label>フウジン：Lv.<%= data.fujin %></label>
+                                <label>ライジン：Lv.<%= data.raijin %></label>
+                                <label>ヘモジー：Lv.<%= data.hemoji %></label>
+                                <label>オドン：Lv.<%= data.odon %></label>
+                                <label>パンディット：Lv.<%= data.paundit %></label>
+                                <label>ヂークベック：Lv.<%= data.diekbeck %></label>
+                            </div>
+                        </div>
+                    </details></td>
+                    <td><%= data.memo %></td>
                 </tr>
             </tbody>
         </table>

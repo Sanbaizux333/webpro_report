@@ -10,14 +10,15 @@
         <h1>在庫一覧</h1>
         <table>
             <thead>
-                <tr><th>種別</th><th>名称</th><th>在庫数(個)</th></tr>
+                <tr><th>ナンバリング</th><th>種別</th><th>記録名称</th><th>概要</th></tr>
             </thead>
             <tbody>
                 <% for(let row of data){ %>
                 <tr>
+                    <td><%= row.title %></td>
                     <td><%= row.type %></td>
                     <td><a href="/data/<%= row.id %>"><%= row.name %></a></td>
-                    <td><%= row.inventory %></td>
+                    <td><%= row.overview %></td>
                 </tr>
                 <% } %>
             </tbody>

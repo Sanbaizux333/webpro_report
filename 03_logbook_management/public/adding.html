@@ -2,59 +2,94 @@
 <html lang="utf-8">
     <head>
         <meta charset="utf-8">
-        <title>在庫管理DB</title>
+        <title>ゲーム周回記録システム</title>
         <link rel="stylesheet" href="/css/input.css">
     </head>
 
     <body>
-        <h1>在庫追加フォーム</h1>
+        <h1>記録追加フォーム</h1>
         <form action="/data/registration" method="POST">
             <div>
-                <h2>種別</h2>
-                <input type="radio" name="type" id="type1" value="冊子">
-                <label for="type">冊子</label><br>
-                <input type="radio" name="type" id="type2" value="アクリル">
-                <label for="type">アクリル</label><br>
-                <input type="radio" name="type" id="type3" value="紙">
-                <label for="type">紙</label><br>
-                <input type="radio" name="type" id="type4" value="会場用品">
-                <label for="type">会場用品</label><br>
-                <input type="radio" name="type" id="type5" value="その他">
-                <label for="type">その他</label><br>
+                <h2>ナンバリング</h2>
+                <input type="radio" name="title" id="tille1" value="1">
+                <label for="title1">1</label><br>
+                <input type="radio" name="title" id="title2" value="2">
+                <label for="title2">2</label><br>
             </div>
 
             <div>
-                <h2>名称</h2>
+                <h2>種別</h2>
+                <input type="radio" name="type" id="type1" value="道中">
+                <label for="type1">道中</label><br>
+                <input type="radio" name="type" id="type2" value="クリア">
+                <label for="type2">クリア</label><br>
+            </div>
+
+            <div>
+                <h2>記録名称</h2>
                 <input type="text" name="name"><br>
             </div>
 
             <div>
-                <h2>在庫数(単位：個)</h2>
-                <input type="number" name="inventory"><br>
+                <h2>概要</h2>
+                <input type="text" name="overview"><br>
             </div>
 
             <div>
-                <h2>頒布価格(単位：円)</h2>
-                <input type="number" name="price"><br>
+                <h2>キャラクターのレベル(1初出)</h2>
+                <label>アーク　　　：Lv.</label>
+                <input type="number" name="arc" value="1"><br>
+                <label>ククル　　　：Lv.</label>
+                <input type="number" name="kukuru" value="1"><br>
+                <label>ポコ　　　　：Lv.</label>
+                <input type="number" name="poco" value="1"><br>
+                <label>トッシュ　　：Lv.</label>
+                <input type="number" name="tosh" value="1"><br>
+                <label>ゴーゲン　　：Lv.</label>
+                <input type="number" name="gogen" value="1"><br>
+                <label>イーガ　　　：Lv.</label>
+                <input type="number" name="iga" value="1"><br>
+                <label>チョンガラ　：Lv.</label>
+                <input type="number" name="chongala" value="1"><br>
+                <label>ちょこ　　　：Lv.</label>
+                <input type="number" name="choco" value="1"><br>
+
+                <h2>キャラクターのレベル(2初出)</h2>
+                <label>エルク　　　：Lv.</label>
+                <input type="number" name="elc" value="1"><br>
+                <label>リーザ　　　：Lv.</label>
+                <input type="number" name="lieza" value="1"><br>
+                <label>シュウ　　　：Lv.</label>
+                <input type="number" name="shu" value="1"><br>
+                <label>シャンテ　　：Lv.</label>
+                <input type="number" name="shante" value="1"><br>
+                <label>グルガ　　　：Lv.</label>
+                <input type="number" name="gruga" value="1"><br>
+                <label>サニア　　　：Lv.</label>
+                <input type="number" name="sania" value="1"><br>
+
+                <h2>キャラクターのレベル(モンスター他)</h2>
+                <label>ケラック　　：Lv.</label>
+                <input type="number" name="kelack" value="1"><br>
+                <label>モフリー　　：Lv.</label>
+                <input type="number" name="mofly" value="1"><br>
+                <label>フウジン　　：Lv.</label>
+                <input type="number" name="fujin" value="1"><br>
+                <label>ライジン　　：Lv.</label>
+                <input type="number" name="raijin" value="1"><br>
+                <label>ヘモジー　　：Lv.</label>
+                <input type="number" name="hemoji" value="1"><br>
+                <label>オドン　　　：Lv.</label>
+                <input type="number" name="odon" value="1"><br>
+                <label>パンディット：Lv.</label>
+                <input type="number" name="paundit" value="1"><br>
+                <label>ヂークベック：Lv.</label>
+                <input type="number" name="diekbeck" value="1"><br>
             </div>
 
             <div>
-                <h2>製作日</h2>
-                <input type="date" name="date"><br>
-            </div>
-
-            <div>
-                <h2>印刷所</h2>
-                <input type="radio" name="printingCo" id="Co1" value="おたくらぶ">
-                <label for="printingCo">おたくらぶ</label><br>
-                <input type="radio" name="printingCo" id="Co2" value="ホープツーワン">
-                <label for="printingCo">ホープツーワン</label><br>
-                <input type="radio" name="printingCo" id="Co3" value="オレンジ工房">
-                <label for="printingCo">オレンジ工房</label><br>
-                <input type="radio" name="printingCo" id="Co4" value="ちょ古っ都製本工房">
-                <label for="printingCo">ちょ古っ都製本工房</label><br>
-                <input type="radio" name="printingCo" id="Co5" value="その他">
-                <label for="printingCo">その他</label><br>
+                <h2>補記</h2>
+                <input type="text" name="memo"><br>
             </div>
 
             <button type="submit">登録</button>

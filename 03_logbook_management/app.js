@@ -92,14 +92,39 @@ app.post("/data/registration", (req, res) => {
     console.log("new id is %d", id);
     //idの新規生成
 
+    const title = req.body.title;
     const name = req.body.name;
     const type = req.body.type;
-    const inventory = req.body.inventory;
-    const price = req.body.price;
-    const date = req.body.date;
-    const printingCo = req.body.printingCo;
+    const overview = req.body.overview;
 
-    if (!name || !type || !inventory || !price || !date || !printingCo ) {
+    const arc = req.body.arc;
+    const kukuru = req.body.kukuru;
+    const poco = req.body.poco;
+    const tosh = req.body.tosh;
+    const gogen = req.body.gogen;
+    const iga = req.body.iga;
+    const chongala = req.body.chongala;
+    const choco = req.body.choco;
+
+    const elc = req.body.elc;
+    const lieza = req.body.lieza;
+    const shu = req.body.shu;
+    const shante = req.body.shante;
+    const gruga = req.body.gruga;
+    const sania = req.body.sania;
+
+    const kelack = req.body.kelack;
+    const mofly = req.body.mofly;
+    const fujin = req.body.fujin;
+    const raijin = req.body.raijin;
+    const hemoji = req.body.hemoji;
+    const odon = req.body.odon;
+    const paundit = req.body.paundit;
+    const diekbeck = req.body.diekbeck;
+
+    const memo = req.body.memo;
+
+    if (!title || !name || !type || !overview ) {
         //入力不備がある場合
         let title = "Incomplete input.";
         let line1 = "必須項目が入力されていません．";
@@ -113,7 +138,7 @@ app.post("/data/registration", (req, res) => {
     }
 
     else{
-        let flesh = {id:id, name:name, type:type, inventory:inventory, price:price, date:date, printingCo:printingCo};
+        let flesh = {id:id, title:title, name:name, type:type, overview:overview, arc:arc, kukuru:kukuru, poco:poco, tosh:tosh, gogen:gogen, iga:iga, chongala:chongala, choco:choco, elc:elc, lieza:lieza, shu:shu, shante:shante, gruga:gruga, sania:sania, kelack:kelack, mofly:mofly, fujin:fujin, raijin:raijin, hemoji:hemoji, odon:odon, paundit:paundit, diekbeck:diekbeck, memo:memo};
         //新規データをfleshとして組み合わせる
         data.push(flesh);
         console.log(data);
@@ -179,13 +204,37 @@ app.post("/data/update/:number", (req, res) => {
     console.log("now index is %d", index);
     //インデックスを取得
 
+    const title = req.body.title;
     const name = req.body.name;
     const type = req.body.type;
-    const inventory = req.body.inventory;
-    const price = req.body.price;
-    const date = req.body.date;
-    const printingCo = req.body.printingCo;
-    //データを上書き
+    const overview = req.body.overview;
+
+    const arc = req.body.arc;
+    const kukuru = req.body.kukuru;
+    const poco = req.body.poco;
+    const tosh = req.body.tosh;
+    const gogen = req.body.gogen;
+    const iga = req.body.iga;
+    const chongala = req.body.chongala;
+    const choco = req.body.choco;
+
+    const elc = req.body.elc;
+    const lieza = req.body.lieza;
+    const shu = req.body.shu;
+    const shante = req.body.shante;
+    const gruga = req.body.gruga;
+    const sania = req.body.sania;
+
+    const kelack = req.body.kelack;
+    const mofly = req.body.mofly;
+    const fujin = req.body.fujin;
+    const raijin = req.body.raijin;
+    const hemoji = req.body.hemoji;
+    const odon = req.body.odon;
+    const paundit = req.body.paundit;
+    const diekbeck = req.body.diekbeck;
+
+    const memo = req.body.memo;
 
     if(index === -1){
         let title = "Data not found.";
@@ -198,7 +247,7 @@ app.post("/data/update/:number", (req, res) => {
         let message = {title:title, line1:line1, line2:line2, place:place, Pname:Pname};
         return res.render('error', {message:message});
     }
-    else if (!name || !type || !inventory || !price || !date || !printingCo ) {
+    else if (!title || !name || !type || !overview ) {
         //入力不備がある場合
         let title = "Incomplete input.";
         let line1 = "必須項目が入力されていません．";
@@ -212,12 +261,37 @@ app.post("/data/update/:number", (req, res) => {
     }
 
     else{
+        data[index].title = title;
         data[index].name = name;
         data[index].type = type;
-        data[index].inventory = inventory;
-        data[index].price = price;
-        data[index].date = date;
-        data[index].printingCo = printingCo;
+        data[index].overview = overview;
+
+        data[index].arc = arc;
+        data[index].kukuru = kukuru;
+        data[index].poco = poco;
+        data[index].tosh = tosh;
+        data[index].gogen = gogen;
+        data[index].iga = iga;
+        data[index].chongala = chongala;
+        data[index].choco = choco;
+
+        data[index].elc = elc;
+        data[index].lieza = lieza;
+        data[index].shu = shu;
+        data[index].shante = shante;
+        data[index].gruga = gruga;
+        data[index].sania = sania;
+
+        data[index].kelack = kelack;
+        data[index].mofly = mofly;
+        data[index].fujin = fujin;
+        data[index].raijin = raijin;
+        data[index].hemoji = hemoji;
+        data[index].odon = odon;
+        data[index].paundit = paundit;
+        data[index].diekbeck = diekbeck;
+
+        data[index].memo = memo;
         //配列を上書き
 
         try{

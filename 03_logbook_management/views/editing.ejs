@@ -10,51 +10,86 @@
         <h1>在庫編集フォーム</h1>
         <form action="/data/update/<%= data.id %>" method="POST">
             <div>
-                <h2>種別</h2>
-                <input type="radio" name="type" id="type1" value="冊子" <% if (data.type === "冊子") { %>checked<% } %>>
-                <label for="type">冊子</label><br>
-                <input type="radio" name="type" id="type2" value="アクリル" <% if (data.type === "アクリル") { %>checked<% } %>>
-                <label for="type">アクリル</label><br>
-                <input type="radio" name="type" id="type3" value="紙" <% if (data.type === "紙") { %>checked<% } %>>
-                <label for="type">紙</label><br>
-                <input type="radio" name="type" id="type4" value="会場用品" <% if (data.type === "会場用品") { %>checked<% } %>>
-                <label for="type">会場用品</label><br>
-                <input type="radio" name="type" id="type5" value="その他" <% if (data.type === "その他") { %>checked<% } %>>
-                <label for="type">その他</label><br>
+                <h2>ナンバリング</h2>
+                <input type="radio" name="title" id="tille1" value="1" <% if (data.title === "1") { %>checked<% } %>>
+                <label for="title1">1</label><br>
+                <input type="radio" name="title" id="title2" value="2" <% if (data.title === "2") { %>checked<% } %>>
+                <label for="title2">2</label><br>
             </div>
 
             <div>
-                <h2>名称</h2>
+                <h2>種別</h2>
+                <input type="radio" name="type" id="type1" value="道中" <% if (data.type === "道中") { %>checked<% } %>>
+                <label for="type1">道中</label><br>
+                <input type="radio" name="type" id="type2" value="クリア" <% if (data.type === "クリア") { %>checked<% } %>>
+                <label for="type2">クリア</label><br>
+            </div>
+
+            <div>
+                <h2>記録名称</h2>
                 <input type="text" name="name" value="<%= data.name %>"><br>
             </div>
 
             <div>
-                <h2>在庫数(個)</h2>
-                <input type="number" name="inventory" value="<%= data.inventory %>"><br>
+                <h2>概要</h2>
+                <input type="text" name="overview" value="<%= data.overview %>"><br>
             </div>
 
             <div>
-                <h2>頒布価格</h2>
-                <input type="number" name="price" value="<%= data.price %>"><br>
+                <h2>キャラクターのレベル(1初出)</h2>
+                <label>アーク　　　：Lv.</label>
+                <input type="number" name="arc" value="<%= data.arc %>"><br>
+                <label>ククル　　　：Lv.</label>
+                <input type="number" name="kukuru" value="<%= data.kukuru %>"><br>
+                <label>ポコ　　　　：Lv.</label>
+                <input type="number" name="poco" value="<%= data.poco %>"><br>
+                <label>トッシュ　　：Lv.</label>
+                <input type="number" name="tosh" value="<%= data.tosh %>"><br>
+                <label>ゴーゲン　　：Lv.</label>
+                <input type="number" name="gogen" value="<%= data.gogen %>"><br>
+                <label>イーガ　　　：Lv.</label>
+                <input type="number" name="iga" value="<%= data.iga %>"><br>
+                <label>チョンガラ　：Lv.</label>
+                <input type="number" name="chongala" value="<%= data.chongala %>"><br>
+                <label>ちょこ　　　：Lv.</label>
+                <input type="number" name="choco" value="<%= data.choco %>"><br>
+
+                <h2>キャラクターのレベル(2初出)</h2>
+                <label>エルク　　　：Lv.</label>
+                <input type="number" name="elc" value="<%= data.elc %>"><br>
+                <label>リーザ　　　：Lv.</label>
+                <input type="number" name="lieza" value="<%= data.lieza %>"><br>
+                <label>シュウ　　　：Lv.</label>
+                <input type="number" name="shu" value="<%= data.shu %>"><br>
+                <label>シャンテ　　：Lv.</label>
+                <input type="number" name="shante" value="<%= data.shante %>"><br>
+                <label>グルガ　　　：Lv.</label>
+                <input type="number" name="gruga" value="<%= data.gruga %>"><br>
+                <label>サニア　　　：Lv.</label>
+                <input type="number" name="sania" value="<%= data.sania %>"><br>
+
+                <h2>キャラクターのレベル(モンスター他)</h2>
+                <label>ケラック　　：Lv.</label>
+                <input type="number" name="kelack" value="<%= data.kelack %>"><br>
+                <label>モフリー　　：Lv.</label>
+                <input type="number" name="mofly" value="<%= data.mofly %>"><br>
+                <label>フウジン　　：Lv.</label>
+                <input type="number" name="fujin" value="<%= data.fujin %>"><br>
+                <label>ライジン　　：Lv.</label>
+                <input type="number" name="raijin" value="<%= data.raijin %>"><br>
+                <label>ヘモジー　　：Lv.</label>
+                <input type="number" name="hemoji" value="<%= data.hemoji %>"><br>
+                <label>オドン　　　：Lv.</label>
+                <input type="number" name="odon" value="<%= data.odon %>"><br>
+                <label>パンディット：Lv.</label>
+                <input type="number" name="paundit" value="<%= data.paundit %>"><br>
+                <label>ヂークベック：Lv.</label>
+                <input type="number" name="diekbeck" value="<%= data.diekbeck %>"><br>
             </div>
 
             <div>
-                <h2>製作日</h2>
-                <input type="date" name="date" value="<%= data.date %>"><br>
-            </div>
-
-            <div>
-                <h2>印刷所</h2>
-                <input type="radio" name="printingCo" id="Co1" value="おたくらぶ" <% if (data.printingCo === "おたくらぶ") { %>checked<% } %>>
-                <label for="printingCo">おたくらぶ</label><br>
-                <input type="radio" name="printingCo" id="Co2" value="ホープツーワン" <% if (data.printingCo === "ホープツーワン") { %>checked<% } %>>
-                <label for="printingCo">ホープツーワン</label><br>
-                <input type="radio" name="printingCo" id="Co3" value="オレンジ工房" <% if (data.printingCo === "オレンジ工房") { %>checked<% } %>>
-                <label for="printingCo">オレンジ工房</label><br>
-                <input type="radio" name="printingCo" id="Co4" value="ちょ古っ都製本工房" <% if (data.printingCo === "ちょ古っ都製本工房") { %>checked<% } %>>
-                <label for="printingCo">ちょ古っ都製本工房</label><br>
-                <input type="radio" name="printingCo" id="Co5" value="その他" <% if (data.printingCo === "その他") { %>checked<% } %>>
-                <label for="printingCo">その他</label><br>
+                <h2>補記</h2>
+                <input type="text" name="memo" value="memo"><br>
             </div>
 
             <button type="submit">更新</button>
