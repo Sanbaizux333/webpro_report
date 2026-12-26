@@ -2,16 +2,16 @@
    基本設定
 ============================== */
 
-@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Zen+Old+Mincho&display=swap');
 
 :root {
-    --main-color: #5692A2;
-    --background-color: #ECFDF4;
-    --accent-color: #313B51;
+    --main-color: #df8b32;
+    --background-color: #FEF2C0;
+    --accent-color: #78442D;
 
     --light-color: #FFFFFF;
-    --border-color: #C5D9D9;
-    --hover-color: #E0F1EB;
+    --border-color: #d9cfc5;
+    --hover-color: #f1ece0;
 }
 
 * {
@@ -40,7 +40,7 @@ h1, h2, h3 {
 }
 
 h1 {
-    font-family:DotGothic16, sans-serif;
+    font-family:"Zen Old Mincho", serif;
     position: relative;
     padding: .3em 0 .2em 1em;
     border-bottom: 3px solid var(--main-color);

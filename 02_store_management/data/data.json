@@ -1,29 +1,11 @@
 [
   {
     "id": 1,
-    "name": "足立レイ立ち絵",
-    "type": "画像",
-    "extension": "psd",
-    "source": "コモンズ",
-    "place": "デスクトップ",
-    "memo": "可愛い系の立ち絵"
-  },
-  {
-    "id": 2,
-    "name": "ロマリア文字フォント",
-    "type": "その他",
-    "extension": "otf",
-    "source": "自作",
-    "place": "macbook",
-    "memo": "自作手書き風フォント"
-  },
-  {
-    "id": 3,
-    "name": "喫茶店（日中）",
-    "type": "画像",
-    "extension": "jpg",
-    "source": "公式サイト・クラウド",
-    "place": "macbook",
-    "memo": "みんちりえ"
+    "name": "その赤色の一雫",
+    "type": "冊子",
+    "inventory": "0",
+    "price": "500",
+    "date": "2027-04-10",
+    "printingCo": "おたくらぶ"
   }
 ]

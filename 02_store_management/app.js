@@ -94,12 +94,12 @@ app.post("/data/registration", (req, res) => {
 
     const name = req.body.name;
     const type = req.body.type;
-    const extension = req.body.extension;
-    const source = req.body.source;
-    const place = req.body.place;
-    const memo = req.body.memo;
+    const inventory = req.body.inventory;
+    const price = req.body.price;
+    const date = req.body.date;
+    const printingCo = req.body.printingCo;
 
-    if (!name || !type || !extension || !source || !place) {
+    if (!name || !type || !inventory || !price || !date || !printingCo ) {
         //入力不備がある場合
         let title = "Incomplete input.";
         let line1 = "必須項目が入力されていません．";
@@ -113,7 +113,7 @@ app.post("/data/registration", (req, res) => {
     }
 
     else{
-        let flesh = {id:id, name:name, type:type, extension:extension, source:source, place:place, memo:memo};
+        let flesh = {id:id, name:name, type:type, inventory:inventory, price:price, date:date, printingCo:printingCo};
         //新規データをfleshとして組み合わせる
         data.push(flesh);
         console.log(data);
@@ -181,10 +181,10 @@ app.post("/data/update/:number", (req, res) => {
 
     const name = req.body.name;
     const type = req.body.type;
-    const extension = req.body.extension;
-    const source = req.body.source;
-    const place = req.body.place;
-    const memo = req.body.memo;
+    const inventory = req.body.inventory;
+    const price = req.body.price;
+    const date = req.body.date;
+    const printingCo = req.body.printingCo;
     //データを上書き
 
     if(index === -1){
@@ -198,7 +198,7 @@ app.post("/data/update/:number", (req, res) => {
         let message = {title:title, line1:line1, line2:line2, place:place, Pname:Pname};
         return res.render('error', {message:message});
     }
-    else if (!name || !type || !extension || !source || !place) {
+    else if (!name || !type || !inventory || !price || !date || !printingCo ) {
         //入力不備がある場合
         let title = "Incomplete input.";
         let line1 = "必須項目が入力されていません．";
@@ -214,10 +214,10 @@ app.post("/data/update/:number", (req, res) => {
     else{
         data[index].name = name;
         data[index].type = type;
-        data[index].extension = extension;
-        data[index].source = source;
-        data[index].place = place;
-        data[index].memo = memo;
+        data[index].inventory = inventory;
+        data[index].price = price;
+        data[index].date = date;
+        data[index].printingCo = printingCo;
         //配列を上書き
 
         try{
