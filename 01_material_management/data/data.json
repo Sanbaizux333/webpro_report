@@ -13,5 +13,13 @@
     "extension": "otf",
     "source": "自作",
     "place": "macbook",
-    "memo": "自作手書き風フォント"}
+    "memo": "自作手書き風フォント"},
+
+    {"id": 3,
+    "name": "喫茶店（日中）",
+    "type": "画像",
+    "extension": "jpg",
+    "source": "公式サイト・クラウド",
+    "place": "macbook",
+    "memo": "みんちりえ"}
 ]

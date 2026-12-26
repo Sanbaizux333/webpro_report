@@ -75,6 +75,8 @@ app.post("/data/registration", (req, res) => {
     console.log(data);
     //配列dataに追加
 
+    writeJSON(data);
+    //配列をJSONに記録
     res.render('detail_data', {data:flesh});
 });
 
@@ -107,6 +109,8 @@ app.post("/data/update/:number", (req, res) => {
     data[index].place = req.body.place;
     data[index].memo = req.body.memo;
     //データを上書き
+    writeJSON(data);
+    //配列をJSONに記録
 
     let pickup = data[index];
     console.log(pickup);
@@ -121,12 +125,23 @@ app.get("/data/select_delete", (req, res) => {
 app.post("/data/delete", (req, res) => {
     let IDs = req.body.deleteID;
     //削除対象のidを取得
+    if(!Array.isArray(IDs)){
+        IDs = [IDs];
+    };
+    //対象が１件のみでも配列として扱う
+    IDs = IDs.map(Number);
+    console.log(IDs);
+    //配列内の値はすべて数値として扱う
+
     for(let i = 0; i < IDs.length; i++){//全IDに処理を行う
         let index = data.findIndex(item => item.id === IDs[i]);
+        console.log(index);
         //i番目の削除対象の，インデックスを取得
         data.splice(index, 1);
         //削除して配列を詰める
     };
+    writeJSON(data);
+    //配列をJSONに記録
 
     console.log("All items have been deleted.");
     res.redirect("/public/index.html");
