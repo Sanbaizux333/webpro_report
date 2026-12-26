@@ -119,8 +119,17 @@ app.get("/data/select_delete", (req, res) => {
 });
 //削除処理
 app.post("/data/delete", (req, res) => {
-    //いろいろ
-    res.redirect("index.html");
+    let IDs = req.body.deleteID;
+    //削除対象のidを取得
+    for(let i = 0; i < IDs.length; i++){//全IDに処理を行う
+        let index = data.findIndex(item => item.id === IDs[i]);
+        //i番目の削除対象の，インデックスを取得
+        data.splice(index, 1);
+        //削除して配列を詰める
+    };
+
+    console.log("All items have been deleted.");
+    res.redirect("/public/index.html");
 });
 
 //詳細表示
