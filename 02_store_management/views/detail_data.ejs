@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="utf-8">
+    <head>
+        <meta charset="utf-8">
+        <title>素材ファイル管理DB</title>
+        <link rel="stylesheet" href="/css/display.css">
+    </head>
+
+    <body>
+        <h1>素材詳細</h1>
+        <form action="/data/delete" method="POST">
+            <input type="hidden" name="deleteID" value="<%= data.id %>">
+            <button type="submit" class="delete">削除</button>
+        </form>
+        <table>
+            <thead>
+                <tr>
+                    <th>種別</th>
+                    <th>ファイル名</th>
+                    <th>拡張子</th>
+                    <th>ダウンロード元</th>
+                    <th>保存場所</th>
+                    <th>補記</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><%= data.type %></td>
+                    <td><%= data.name %></td>
+                    <td><%= data.extension %></td>
+                    <td><%= data.source %></td>
+                    <td><%= data.place %></td>
+                    <td><%= data.memo %></td>
+                </tr>
+            </tbody>
+        </table>
+        <a href="/data/edit/<%= data.id %>" class="edit">編集</a>
+
+        <div class="return">
+            <a href="/data" class="viewAll">一覧に戻る</a>
+        </div>
+    </body>
+</html>

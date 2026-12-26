@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="utf-8">
+    <head>
+        <meta charset="utf-8">
+        <title>素材ファイル管理DB</title>
+        <link rel="stylesheet" href="/css/input.css">
+    </head>
+
+    <body>
+        <h1>素材追加フォーム</h1>
+        <form action="/data/registration" method="POST">
+            <div>
+                <h2>種別</h2>
+                <input type="radio" name="type" id="type1" value="動画">
+                <label for="type">動画</label><br>
+                <input type="radio" name="type" id="type2" value="画像">
+                <label for="type">画像</label><br>
+                <input type="radio" name="type" id="type3" value="音声">
+                <label for="type">音声</label><br>
+                <input type="radio" name="type" id="type4" value="3D">
+                <label for="type">３D</label><br>
+                <input type="radio" name="type" id="type5" value="その他">
+                <label for="type">その他</label><br>
+            </div>
+
+            <div>
+                <h2>ファイル名</h2>
+                <input type="text" name="name"><br>
+            </div>
+
+            <div>
+                <h2>拡張子</h2>
+                <input type="text" name="extension"><br>
+            </div>
+
+            <div>
+                <h2>ダウンロード元</h2>
+                <input type="radio" name="source" id="ext1" value="自作">
+                <label for="source">自作</label><br>
+                <input type="radio" name="source" id="ext2" value="コモンズ">
+                <label for="source">コモンズ</label><br>
+                <input type="radio" name="source" id="ext3" value="booth">
+                <label for="source">booth</label><br>
+                <input type="radio" name="source" id="ext4" value="piapro">
+                <label for="source">piapro</label><br>
+                <input type="radio" name="source" id="ext5" value="bowlroll">
+                <label for="source">bowlroll</label><br>
+                <input type="radio" name="source" id="ext6" value="公式サイト・クラウド">
+                <label for="source">公式サイト・クラウド</label><br>
+                <input type="radio" name="source" id="ext7" value="その他">
+                <label for="source">その他</label><br>
+            </div>
+
+            <div>
+                <h2>保存場所</h2>
+                <input type="radio" name="place" id="place1" value="デスクトップ">
+                <label for="place">デスクトップ</label><br>
+                <input type="radio" name="place" id="place2" value="macbook">
+                <label for="place">macbook</label><br>
+                <input type="radio" name="place" id="place3" value="USB">
+                <label for="place">USB</label><br>
+                <input type="radio" name="place" id="place4" value="GoogleDrive">
+                <label for="place">GoogleDrive</label><br>
+            </div>
+
+            <div>
+                <h2>補記</h2>
+                <input type="text" name="memo"><br>
+            </div>
+
+            <button type="submit">登録</button>
+        </form>
+
+        <div class="return">
+            <a href="/data" class="viewAll">一覧表示に戻る</a>
+        </div>
+    </body>
+</html>

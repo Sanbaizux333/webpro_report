@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="utf-8">
+    <head>
+        <meta charset="utf-8">
+        <title>素材ファイル管理DB</title>
+        <link rel="stylesheet" href="/css/display.css">
+    </head>
+
+    <body>
+        <h1>素材一覧</h1>
+        <table>
+            <thead>
+                <tr><th>種別</th><th>ファイル名</th><th>拡張子</th></tr>
+            </thead>
+            <tbody>
+                <% for(let row of data){ %>
+                <tr>
+                    <td><%= row.type %></td>
+                    <td><a href="/data/<%= row.id %>"><%= row.name %></a></td>
+                    <td><%= row.extension %></td>
+                </tr>
+                <% } %>
+            </tbody>
+        </table>
+        <a href="/data/add" class="add">追加</a>
+        <a href="/data/select_delete" class="deleteSome">削除選択</a>
+
+        <div class="return">
+            <a href="/" class="topPage">入口に戻る</a>
+        </div>
+    </body>
+</html>

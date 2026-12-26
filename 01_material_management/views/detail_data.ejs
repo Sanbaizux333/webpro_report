@@ -8,6 +8,10 @@
 
     <body>
         <h1>素材詳細</h1>
+        <form action="/data/delete" method="POST">
+            <input type="hidden" name="deleteID" value="<%= data.id %>">
+            <button type="submit" class="delete">削除</button>
+        </form>
         <table>
             <thead>
                 <tr>
@@ -30,11 +34,7 @@
                 </tr>
             </tbody>
         </table>
-        <a href="/data/edit/<%= data.id %>" class="edit">このデータを編集する</a>
-        <form action="/data/delete" method="POST">
-            <input type="hidden" name="deleteID" value="<%= data.id %>">
-            <button type="submit" class="delete">このデータを削除する</button>
-        </form>
+        <a href="/data/edit/<%= data.id %>" class="edit">編集</a>
 
         <div class="return">
             <a href="/data" class="viewAll">一覧に戻る</a>
