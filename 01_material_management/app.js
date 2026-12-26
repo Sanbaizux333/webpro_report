@@ -27,6 +27,17 @@ function writeJSON(array){
     //data.jsonに書き込み
     console.log("The JSON file has been saved.");
 };
+//idの最大値を返す関数compare
+function compare(array){
+    let maxID = 0;
+    for(let i = 0; i < data.length; i++){//全データをチェック
+        if(data[i].id > maxID){//最大値候補が見つかったら
+            maxID = data[i].id;
+            //値を更新
+        };
+    };
+    return maxID;
+};
 //-----
 
 //Material Manager-----
@@ -46,6 +57,37 @@ app.get("/data/add", (req, res) => {
 });
 //登録処理
 app.post("/data/registration", (req, res) => {
+    const id = compare(data)+1;
+    console.log("new id is %d", id);
+    //idの新規生成
+
+    const name = req.body.name;
+    const type = req.body.type;
+    const extension = req.body.extension;
+    const source = req.body.source;
+    const place = req.body.place;
+    const memo = req.body.memo;
+
+    let flesh = {id:id, name:name, type:type, extension:extension, source:source, place:place, memo:memo};
+    //新規データをfleshとして組み合わせる
+    data.push(flesh);
+    console.log(data);
+    //配列dataに追加
+
+    res.render('detail_data', {data:flesh});
+});
+
+//編集フォームへ
+app.get("/data/edit/:number", (req, res) => {
+    const number = Number(req.params.number);
+    let index = data.findIndex(item => item.id === number);
+    //インデックスを取得
+    let pickup = data[index];
+    console.log(pickup);
+    res.render('editing', {data:pickup});
+});
+//編集処理
+app.post("/data/update/:number", (req, res) => {
     //いろいろ
     let flesh = [];
     res.render('detail_data', {data:flesh});
