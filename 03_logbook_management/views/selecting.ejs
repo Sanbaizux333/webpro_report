@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="utf-8">
+    <head>
+        <meta charset="utf-8">
+        <title>在庫管理DB</title>
+        <link rel="stylesheet" href="/css/display.css">
+    </head>
+
+    <body>
+        <h1>削除フォーム</h1>
+        <p>削除したいデータの，チェックボックスをクリックしてください．</p>
+        <form action="/data/delete" method="POST"><table>
+            <button type="submit" class="delete">削除</button>
+            <thead>
+                <tr><th>check</th><th>種別</th><th>名称</th><th>在庫数</th></tr>
+            </thead>
+            <tbody>
+                <% for(let row of data){ %>
+                <tr>
+                    <td><input type="checkbox" name="deleteID" value="<%= row.id %>"></td>
+                    <td><%= row.type %></td>
+                    <td><%= row.name %></td>
+                    <td><%= row.inventory %></td>
+                </tr>
+                <% } %>
+            </tbody>
+        </table></form>
+
+        <div class="return">
+            <a href="/data" class="viewAll">一覧表示に戻る</a>
+        </div>
+    </body>
+</html>

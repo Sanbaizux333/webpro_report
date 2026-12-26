@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="utf-8">
+    <head>
+        <meta charset="utf-8">
+        <title>在庫管理DB</title>
+        <link rel="stylesheet" href="/css/input.css">
+    </head>
+
+    <body>
+        <h1>在庫編集フォーム</h1>
+        <form action="/data/update/<%= data.id %>" method="POST">
+            <div>
+                <h2>種別</h2>
+                <input type="radio" name="type" id="type1" value="冊子" <% if (data.type === "冊子") { %>checked<% } %>>
+                <label for="type">冊子</label><br>
+                <input type="radio" name="type" id="type2" value="アクリル" <% if (data.type === "アクリル") { %>checked<% } %>>
+                <label for="type">アクリル</label><br>
+                <input type="radio" name="type" id="type3" value="紙" <% if (data.type === "紙") { %>checked<% } %>>
+                <label for="type">紙</label><br>
+                <input type="radio" name="type" id="type4" value="会場用品" <% if (data.type === "会場用品") { %>checked<% } %>>
+                <label for="type">会場用品</label><br>
+                <input type="radio" name="type" id="type5" value="その他" <% if (data.type === "その他") { %>checked<% } %>>
+                <label for="type">その他</label><br>
+            </div>
+
+            <div>
+                <h2>名称</h2>
+                <input type="text" name="name" value="<%= data.name %>"><br>
+            </div>
+
+            <div>
+                <h2>在庫数(個)</h2>
+                <input type="number" name="inventory" value="<%= data.inventory %>"><br>
+            </div>
+
+            <div>
+                <h2>頒布価格</h2>
+                <input type="number" name="price" value="<%= data.price %>"><br>
+            </div>
+
+            <div>
+                <h2>製作日</h2>
+                <input type="date" name="date" value="<%= data.date %>"><br>
+            </div>
+
+            <div>
+                <h2>印刷所</h2>
+                <input type="radio" name="printingCo" id="Co1" value="おたくらぶ" <% if (data.printingCo === "おたくらぶ") { %>checked<% } %>>
+                <label for="printingCo">おたくらぶ</label><br>
+                <input type="radio" name="printingCo" id="Co2" value="ホープツーワン" <% if (data.printingCo === "ホープツーワン") { %>checked<% } %>>
+                <label for="printingCo">ホープツーワン</label><br>
+                <input type="radio" name="printingCo" id="Co3" value="オレンジ工房" <% if (data.printingCo === "オレンジ工房") { %>checked<% } %>>
+                <label for="printingCo">オレンジ工房</label><br>
+                <input type="radio" name="printingCo" id="Co4" value="ちょ古っ都製本工房" <% if (data.printingCo === "ちょ古っ都製本工房") { %>checked<% } %>>
+                <label for="printingCo">ちょ古っ都製本工房</label><br>
+                <input type="radio" name="printingCo" id="Co5" value="その他" <% if (data.printingCo === "その他") { %>checked<% } %>>
+                <label for="printingCo">その他</label><br>
+            </div>
+
+            <button type="submit">更新</button>
+        </form>
+
+        <div class="return">
+            <a href="/data/<%= data.id %>" class="detail">詳細表示に戻る</a>
+        </div>
+    </body>
+</html>
