@@ -31,7 +31,10 @@
             </tbody>
         </table>
         <a href="/data/edit/<%= data.id %>" class="edit">このデータを編集する</a>
-        <a href="/data/delete" class="delete">このデータを削除する</a>
+        <form action="/data/delete" method="POST">
+            <input type="hidden" name="deleteID" value="<%= data.id %>">
+            <button type="submit" class="delete">このデータを削除する</button>
+        </form>
 
         <div class="return">
             <a href="/data" class="viewAll">一覧に戻る</a>

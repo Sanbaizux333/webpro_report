@@ -10,7 +10,7 @@
         <h1>まとめて削除</h1>
         <p>削除したいデータの，チェックボックスをクリックしてください．</p>
         <form action="/data/delete" method="POST"><table>
-            <input type="submit">
+            <button type="submit" class="delete">削除する</button>
             <thead>
                 <tr><th>check</th><th>種別</th><th>ファイル名</th><th>拡張子</th></tr>
             </thead>
@@ -27,7 +27,7 @@
         </table></form>
 
         <div class="return">
-            <a href="/" class="topPage">入口に戻る</a>
+            <a href="/data" class="viewAll">一覧表示に戻る</a>
         </div>
     </body>
 </html>
