@@ -69,7 +69,7 @@ app.get("/data", (req, res) => {
 
 //追加フォームへ
 app.get("/data/add", (req, res) => {
-    if(!fs.existsSync(__dirname, "public", "adding.html")){ //もし遷移先がなければ
+    if(!fs.existsSync(path.join(__dirname, "public", "adding.html"))){ //もし遷移先がなければ
         let title = "Form not found.";
         let line1 = "遷移先が見つかりません．";
         let line2 = "追加フォーム「adding.html」を削除していないかご確認ください．";
@@ -155,7 +155,7 @@ app.get("/data/edit/:number", (req, res) => {
         let message = {title:title, line1:line1, line2:line2, place:place, Pname:Pname};
         return res.render('error', {message:message});
     }
-    else if(!fs.existsSync(__dirname, "views", "editing.ejs")){ //もし遷移先がなければ
+    else if(!fs.existsSync(path.join(__dirname, "views", "editing.ejs"))){ //もし遷移先がなければ
         let title = "Form not found.";
         let line1 = "遷移先が見つかりません．";
         let line2 = "追加フォーム「editing.html」を削除していないかご確認ください．";
@@ -243,7 +243,7 @@ app.post("/data/update/:number", (req, res) => {
 
 //まとめて削除フォームへ
 app.get("/data/select_delete", (req, res) => {
-    if(!fs.existsSync(__dirname, "views", "selecting.ejs")){ //もし遷移先がなければ
+    if(!fs.existsSync(path.join(__dirname, "views", "selecting.ejs"))){ //もし遷移先がなければ
         let title = "Form not found.";
         let line1 = "遷移先が見つかりません．";
         let line2 = "削除フォーム「selecting.ejs」を削除していないかご確認ください．";
